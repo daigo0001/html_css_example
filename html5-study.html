@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="description" content="HTML5プロフェッショナル認定試験 レベル1に向けて、5分野の要点と解説付きのオリジナル問題で学べます。">
+  <title>HTML5資格対策 — Web Notes</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png">
+  <script src="./assets/theme.js"></script>
+  <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="stylesheet" href="./assets/themes.css">
+  <link rel="stylesheet" href="./assets/html5-study.css">
+  <script type="module" src="./assets/html5-study.js"></script>
+</head>
+<body class="study-page">
+  <a class="skip-link" href="#study-main">学習ページへスキップ</a>
+  <header class="topbar study-topbar">
+    <div class="study-topbar-inner">
+      <a class="quiet-button study-back" href="./"><span data-icon="arrow-left"></span>カード図鑑</a>
+      <span class="topbar-title">Web Notes</span>
+      <a class="quiet-button study-scope" href="https://html5exam.jp/outline/objectives_lv1.html">公式の出題範囲 <span data-icon="arrow-up-right"></span></a>
+    </div>
+  </header>
+
+  <main id="study-main" class="study-main">
+    <section class="study-hero" aria-labelledby="study-title">
+      <div>
+        <p class="study-level">HTML5プロフェッショナル認定試験 · レベル1</p>
+        <h1 id="study-title">HTML5資格対策</h1>
+        <p class="study-intro">出題範囲の要点を読み、解説付きのクイズで理解を確かめよう。</p>
+        <div class="study-actions" id="study-actions" hidden>
+          <button class="study-start" type="button" data-quiz="all">全問題に挑戦 <span data-icon="arrow-right"></span></button>
+          <button class="study-review" type="button" data-quiz="review" disabled>間違えた問題を復習 <span id="review-count">0</span></button>
+        </div>
+      </div>
+      <div class="study-progress" id="study-progress" hidden>
+        <label for="mastery">学習の進み具合</label>
+        <p class="study-progress-count"><strong id="correct-count">0</strong><span id="total-count"></span></p>
+        <progress id="mastery" value="0" max="1"></progress>
+        <p class="study-progress-note" id="progress-note" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="study-quiz study-panel" id="study-quiz" aria-labelledby="quiz-title" hidden>
+      <div class="study-quiz-header">
+        <div>
+          <p id="quiz-mode" class="study-caption"></p>
+          <h2 id="quiz-title" tabindex="-1">確認クイズ</h2>
+        </div>
+        <button class="quiet-button" id="quiz-close" type="button"><span data-icon="x"></span>クイズを閉じる</button>
+      </div>
+      <div id="quiz-round">
+        <p id="quiz-position" class="study-caption"></p>
+        <form id="quiz-form">
+          <fieldset id="quiz-fieldset">
+            <legend id="quiz-question" tabindex="-1"></legend>
+            <div id="quiz-options" class="study-options"></div>
+          </fieldset>
+          <div id="quiz-feedback" class="study-feedback" tabindex="-1" hidden>
+            <h3 id="feedback-title"></h3>
+            <p id="feedback-body"></p>
+          </div>
+          <div class="study-quiz-actions">
+            <button class="primary-button" id="quiz-check" type="submit">答え合わせ</button>
+            <button class="primary-button" id="quiz-next" type="button" hidden>次の問題へ</button>
+          </div>
+        </form>
+      </div>
+      <div id="quiz-result" hidden>
+        <h3 id="quiz-score" tabindex="-1"></h3>
+        <p>解答結果を学習の進み具合に反映しました。</p>
+        <div class="study-quiz-actions">
+          <button class="primary-button" id="quiz-retry" type="button" hidden>今回間違えた問題を解き直す</button>
+          <button class="outline-button" id="quiz-finish" type="button">学習に戻る</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="study-lessons" id="study-lessons" aria-labelledby="lessons-title" hidden>
+      <header class="study-section-heading">
+        <h2 id="lessons-title">分野別に学ぶ</h2>
+        <p>要点とコード例を読んだら、分野ごとの問題に挑戦。</p>
+      </header>
+      <div class="study-layout">
+        <div id="study-topics" class="study-topics" role="group" aria-label="学習分野"></div>
+        <article class="study-lesson study-panel" aria-labelledby="lesson-title">
+          <h3 id="lesson-title"></h3>
+          <ul id="lesson-points"></ul>
+          <p id="lesson-example-label" class="study-caption"></p>
+          <pre><code id="lesson-code"></code></pre>
+          <div class="study-quiz-actions">
+            <button class="primary-button" id="lesson-quiz" type="button">この分野のクイズ</button>
+            <a id="lesson-reference" class="quiet-button" href="./"><span class="study-reference-label"></span> <span data-icon="arrow-up-right"></span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <noscript><p>要点とクイズを表示するには JavaScript を有効にしてください。<a href="https://html5exam.jp/outline/objectives_lv1.html">公式の出題範囲</a>も参照できます。</p></noscript>
+    <footer class="study-footer">
+      <p>レベル1（Ver. 2.5）の出題分野を参考にした、非公式の学習教材です。</p>
+      <p id="study-storage" hidden>解答結果はこのブラウザーに保存されます。</p>
+    </footer>
+  </main>
+</body>
+</html>

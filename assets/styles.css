@@ -665,6 +665,7 @@ dialog::backdrop { background: rgb(13 17 25 / 50%); }
   .experiment { border-inline-end: 0; border-bottom: 1px solid var(--line); }
 }
 @media (max-width: 500px) {
+  .workspace .topbar-title { display: none; }
   .topbar-actions { gap: .125rem; }
   .topbar-actions button { min-width: var(--target); }
   .topbar-actions .demo-link { padding-inline: .375rem; }
