@@ -596,6 +596,134 @@
       </div>
     </article>
   </template>
+  <template id="practice-cart">
+    <header class="practice-sample-heading">
+      <h2 id="sample-title">文具店のカート</h2>
+      <p class="practice-status">数量は0〜3点。商品小計が3,500円以上なら送料無料です。</p>
+    </header>
+    <ul class="lab-cart-items" id="cart-items" data-practice-part="quantity">
+      <li data-price="1200">
+        <div><h3>方眼ノートセット</h3><p>単価 1,200円</p></div>
+        <select id="cart-notebook" aria-label="方眼ノートセットの数量">
+          <option value="0">0点</option><option value="1" selected>1点</option><option value="2">2点</option><option value="3">3点</option>
+        </select>
+      </li>
+      <li data-price="800">
+        <div><h3>色鉛筆セット</h3><p>単価 800円</p></div>
+        <select id="cart-pencils" aria-label="色鉛筆セットの数量">
+          <option value="0">0点</option><option value="1" selected>1点</option><option value="2">2点</option><option value="3">3点</option>
+        </select>
+      </li>
+      <li data-price="1500">
+        <div><h3>帆布のペンケース</h3><p>単価 1,500円</p></div>
+        <select id="cart-case" aria-label="帆布のペンケースの数量">
+          <option value="0" selected>0点</option><option value="1">1点</option><option value="2">2点</option><option value="3">3点</option>
+        </select>
+      </li>
+    </ul>
+    <dl class="lab-cart-summary" data-practice-part="summary">
+      <div><dt>商品小計</dt><dd id="cart-subtotal" class="lab-number"></dd></div>
+      <div><dt>送料</dt><dd id="cart-shipping" class="lab-number"></dd></div>
+      <div class="lab-cart-total" data-practice-part="total">
+        <dt id="cart-total-label">支払い合計</dt>
+        <dd><output id="cart-total" for="cart-notebook cart-pencils cart-case" aria-labelledby="cart-total-label"></output></dd>
+      </div>
+    </dl>
+    <p class="practice-status" id="cart-empty" hidden>カートに商品がありません。</p>
+  </template>
+
+  <template id="practice-calendar">
+    <header class="practice-sample-heading">
+      <h2 id="sample-title">まちのワークショップ</h2>
+      <p class="practice-status">印が付いた日付を選ぶと、開催予定を確認できます。</p>
+    </header>
+    <div class="lab-calendar-nav" data-practice-part="months">
+      <button class="outline-button" type="button" id="calendar-previous" aria-controls="calendar-grid">前の月</button>
+      <button class="outline-button" type="button" id="calendar-next" aria-controls="calendar-grid">次の月</button>
+    </div>
+    <table class="lab-calendar" id="calendar-grid" data-practice-part="dates">
+      <caption id="calendar-month"></caption>
+      <thead><tr>
+        <th scope="col">日</th><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th scope="col">土</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="lab-calendar-event" data-practice-part="event" role="status">
+      <time id="calendar-event-date"></time>
+      <p id="calendar-event-name"></p>
+      <p class="practice-status" id="calendar-event-description"></p>
+    </div>
+  </template>
+
+  <template id="practice-task-board">
+    <header class="practice-sample-heading">
+      <h2 id="sample-title">Webサイト公開のタスク</h2>
+      <p class="practice-status">カードの移動先を選ぶと、列と件数が更新されます。</p>
+    </header>
+    <div class="lab-task-board" data-practice-part="columns">
+      <section class="lab-task-lane" data-task-lane="todo" aria-labelledby="board-todo-title">
+        <h3 id="board-todo-title">未着手 <span class="lab-task-count"></span></h3>
+        <ul class="lab-task-list">
+          <li class="lab-task-card" data-practice-part="move">
+            <h4>画像の代替テキスト</h4>
+            <select aria-label="画像の代替テキストの移動先"><option value="todo" selected>未着手</option><option value="doing">進行中</option><option value="done">完了</option></select>
+          </li>
+          <li class="lab-task-card" data-practice-part="move">
+            <h4>スマホでの表示確認</h4>
+            <select aria-label="スマホでの表示確認の移動先"><option value="todo" selected>未着手</option><option value="doing">進行中</option><option value="done">完了</option></select>
+          </li>
+        </ul>
+        <p class="practice-status lab-task-empty" hidden>タスクはありません。</p>
+      </section>
+      <section class="lab-task-lane" data-task-lane="doing" aria-labelledby="board-doing-title">
+        <h3 id="board-doing-title">進行中 <span class="lab-task-count"></span></h3>
+        <ul class="lab-task-list">
+          <li class="lab-task-card" data-practice-part="move">
+            <h4>ナビゲーションの確認</h4>
+            <select aria-label="ナビゲーションの確認の移動先"><option value="todo">未着手</option><option value="doing" selected>進行中</option><option value="done">完了</option></select>
+          </li>
+        </ul>
+        <p class="practice-status lab-task-empty" hidden>タスクはありません。</p>
+      </section>
+      <section class="lab-task-lane" data-task-lane="done" aria-labelledby="board-done-title">
+        <h3 id="board-done-title">完了 <span class="lab-task-count"></span></h3>
+        <ul class="lab-task-list"></ul>
+        <p class="practice-status lab-task-empty" hidden>タスクはありません。</p>
+      </section>
+    </div>
+    <p class="practice-status lab-page-feedback" id="board-feedback" role="status" data-practice-part="feedback"></p>
+  </template>
+
+  <template id="practice-guide">
+    <header class="practice-sample-heading"><h2 id="sample-title">はじめてのサイト公開</h2></header>
+    <nav class="lab-guide-nav" aria-labelledby="guide-outline" data-practice-part="outline">
+      <h3 id="guide-outline" tabindex="-1">目次</h3>
+      <ol>
+        <li><a href="#guide-prepare">公開前の準備</a></li>
+        <li><a href="#guide-check">公開後の動作確認</a></li>
+        <li><a href="#guide-update">更新するとき</a></li>
+      </ol>
+    </nav>
+    <article class="lab-guide-chapters" data-practice-part="chapters" aria-labelledby="sample-title">
+      <section aria-labelledby="guide-prepare">
+        <h3 id="guide-prepare" tabindex="-1">公開前の準備</h3>
+        <p>ページのタイトルと見出しを読み返します。ページの内容がリンクや見出しの文言だけでも分かるか、初めて訪れる人の目線で確認します。</p>
+        <p>スマホ幅と広い画面の両方で、文字や写真が見切れないか確認します。キーボードだけでリンクやボタンを操作できるかも試しておきます。</p>
+      </section>
+      <section aria-labelledby="guide-check">
+        <h3 id="guide-check" tabindex="-1">公開後の動作確認</h3>
+        <p>公開URLからトップページを開き、各ページに移動します。画像やCSSが読み込まれ、リンク先が意図したページになっていることを確認します。</p>
+        <p>よく使うページは個別のURLからも開きます。トップを経由せず訪れたときにも、サイト内のほかのページへ移動できると便利です。</p>
+      </section>
+      <section aria-labelledby="guide-update">
+        <h3 id="guide-update" tabindex="-1">更新するとき</h3>
+        <p>更新箇所を記録し、変更したページとそのページへ向かうリンクを確認します。移動先のURLを変えるときは、以前のURLを使う人の流れも考えます。</p>
+        <p>次の更新に備えて、確認した画面幅や手順をメモに残すと、同じ手順で見直せます。</p>
+      </section>
+    </article>
+    <a class="outline-button lab-route-link" href="#guide-outline" data-practice-part="back">目次へ戻る</a>
+  </template>
+
   <template id="practice-attachment">
     <header class="practice-sample-heading">
       <h2 id="sample-title">資料を添付する</h2>

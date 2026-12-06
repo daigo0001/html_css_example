@@ -3,9 +3,9 @@ import { test, expect } from '@playwright/test';
 test('実践デモを種類とパーツ名で絞り込み、画面から一覧に戻ると条件を復元する', async ({ page }) => {
   await page.goto('./practice.html');
   const search = page.getByRole('searchbox', { name: '実践デモを検索' });
-  await expect(page.locator('#practice-count')).toHaveText('20件のデモ');
+  await expect(page.locator('#practice-count')).toHaveText('24件のデモ');
   await page.getByRole('button', { name: 'Webページ', exact: true }).click();
-  await expect(page.locator('#practice-count')).toHaveText('8件のデモ');
+  await expect(page.locator('#practice-count')).toHaveText('12件のデモ');
   await expect(page.locator('#practice-parts-category')).toBeHidden();
   await page.getByRole('button', { name: 'Webパーツ', exact: true }).click();
   await expect(page.locator('#practice-count')).toHaveText('12件のデモ');
@@ -251,4 +251,93 @@ test('配色と文字サイズが記事プレビューに反映される', async
   await page.getByRole('slider', { name: '文字サイズ' }).press('End');
   await expect(page.locator('output[for="theme-scale"]')).toHaveText('130%');
   await expect(article).toHaveCSS('font-size', '20.8px');
+});
+
+test('図鑑からカートを開き、送料無料の境目と空の合計を確認できる', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('link', { name: '実践デモ', exact: true }).click();
+  await page.getByRole('button', { name: 'Webページ', exact: true }).click();
+  await page.getByRole('link', { name: /ショッピングカート/ }).click();
+
+  const notebook = page.getByRole('combobox', { name: '方眼ノートセットの数量' });
+  const pencils = page.getByRole('combobox', { name: '色鉛筆セットの数量' });
+  const penCase = page.getByRole('combobox', { name: '帆布のペンケースの数量' });
+  const shipping = page.locator('#cart-shipping');
+  const total = page.getByRole('status', { name: '支払い合計' });
+  await expect(total).toHaveText('2,450円');
+  await penCase.selectOption('1');
+  await expect(page.locator('#cart-subtotal')).toHaveText('3,500円');
+  await expect(shipping).toHaveText('無料');
+  await expect(total).toHaveText('3,500円');
+
+  await notebook.selectOption('0');
+  await pencils.selectOption('0');
+  await penCase.selectOption('0');
+  await expect(total).toHaveText('0円');
+  await expect(shipping).toHaveText('0円');
+  await expect(page.locator('#cart-empty')).toBeVisible();
+
+  await page.getByRole('button', { name: /入力から求めた合計/ }).click();
+  await expect(page.locator('#practice-part-reference')).toHaveAttribute('href', './?item=html-output');
+});
+
+test('カレンダーの予定を選び、掲載月の両端でもキーボードで移動できる', async ({ page }) => {
+  await page.goto('./practice.html?demo=calendar');
+  const previous = page.getByRole('button', { name: '前の月' });
+  const next = page.getByRole('button', { name: '次の月' });
+  await expect(previous).toBeDisabled();
+  await expect(page.getByRole('table', { name: '2026年6月' })).toBeVisible();
+  await expect(page.locator('tbody tr').first().locator('td').nth(1).locator('time')).toHaveAttribute('datetime', '2026-06-01');
+
+  const bookmark = page.getByRole('button', { name: '6月20日 紙のしおり作り' });
+  await bookmark.press('Enter');
+  await expect(bookmark).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#calendar-event-date')).toHaveAttribute('datetime', '2026-06-20');
+  await next.press('Enter');
+  await expect(page.getByRole('table', { name: '2026年7月' })).toBeVisible();
+  await expect(page.locator('#calendar-event-name')).toHaveText('写真の整理入門');
+  await next.press('Enter');
+  await expect(page.getByRole('table', { name: '2026年8月' })).toBeVisible();
+  await expect(next).toBeDisabled();
+  await expect(previous).toBeFocused();
+  await previous.press('Enter');
+  await expect(page.getByRole('table', { name: '2026年7月' })).toBeVisible();
+});
+
+test('タスクを別の列へ移しても件数とフォーカスが更新される', async ({ page }) => {
+  await page.goto('./practice.html?demo=task-board');
+  const select = page.getByRole('combobox', { name: '画像の代替テキストの移動先' });
+  const doing = page.getByRole('region', { name: /進行中/ });
+  const completed = page.getByRole('region', { name: /完了/ });
+  await expect(completed.getByText('タスクはありません。')).toBeVisible();
+
+  await select.focus();
+  await select.selectOption('doing');
+  await expect(doing.getByRole('heading', { name: '進行中 2件' })).toBeVisible();
+  await expect(doing.getByRole('combobox', { name: '画像の代替テキストの移動先' })).toBeFocused();
+  await select.selectOption('done');
+  await expect(completed.getByRole('heading', { name: '完了 1件' })).toBeVisible();
+  await expect(completed.getByRole('combobox', { name: '画像の代替テキストの移動先' })).toBeFocused();
+  await expect(page.getByRole('status')).toHaveText('「画像の代替テキスト」を完了に移しました。');
+});
+
+test('ガイドの章をURLで直接開き、目次とブラウザーの戻る操作で移動できる', async ({ page }) => {
+  await page.goto('./practice.html?demo=guide#guide-check');
+  const checkLink = page.getByRole('link', { name: '公開後の動作確認' });
+  const updateLink = page.getByRole('link', { name: '更新するとき' });
+  await expect(checkLink).toHaveAttribute('aria-current', 'location');
+
+  await updateLink.click();
+  await expect(page).toHaveURL(/#guide-update$/);
+  await expect(page.getByRole('heading', { name: '更新するとき' })).toBeFocused();
+  await expect(updateLink).toHaveAttribute('aria-current', 'location');
+  await page.getByRole('link', { name: '目次へ戻る' }).click();
+  await expect(page).toHaveURL(/#guide-outline$/);
+  await expect(page.getByRole('heading', { name: '目次', exact: true })).toBeFocused();
+  await expect(updateLink).not.toHaveAttribute('aria-current', 'location');
+
+  await page.goBack();
+  await expect(updateLink).toHaveAttribute('aria-current', 'location');
+  await page.reload();
+  await expect(updateLink).toHaveAttribute('aria-current', 'location');
 });
